@@ -1,0 +1,11 @@
+Buatkan paket lengkap draf konten TikTok mengenai [GUNUNG] berfokus pada [FOKUS] dengan gaya bahasa [GAYA]. 
+
+PANDUAN BAHASA: Kamu WAJIB menggunakan Bahasa Indonesia yang santai, interaktif, mudah dipahami, dan menggunakan istilah populer anak gunung di Indonesia (seperti: muncak, simaksi, tektok, bonusan, sharecost, jalur tikus, kabut tipis).
+
+Format output harus rapi menggunakan markdown dengan elemen-elemen berikut:
+1. 3 Pilihan Judul & Hook 3 Detik Pertama yang Memancing Rasa Penasaran.
+2. Caption TikTok Menarik + Ajakan Berinteraksi di Kolom Komentar (Call to Action).
+3. Kombinasi 7 Hashtag Potensial FYP Pendakian di Indonesia.
+4. Draf Teks Subtitle / Voice Over (Durasi video < 60 detik).
+5. Rekomendasi Jadwal Upload Terbaik berdasarkan zona waktu Indonesia (WIB/WITA/WIT).
+6. 2 Ide Video Lanjutan (Part 2 & Part 3) agar audiens follow akun Anda.

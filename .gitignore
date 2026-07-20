@@ -1,0 +1,5 @@
+.venv/
+uploads/
+outputs/
+database/sqlite.db
+__pycache__/
