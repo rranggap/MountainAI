@@ -3,3 +3,4 @@ uploads/
 outputs/
 database/sqlite.db
 __pycache__/
+.env

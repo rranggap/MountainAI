@@ -1,0 +1,37 @@
+# MountainAI — Mountain & Nature inspired dark theme
+[theme]
+base = "dark"
+primaryColor = "#4ade80"
+backgroundColor = "#0f1a14"
+secondaryBackgroundColor = "#162118"
+codeBackgroundColor = "#1a2b1f"
+textColor = "#e8f5e9"
+linkColor = "#66bb6a"
+borderColor = "#2e4a36"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "8px"
+buttonRadius = "8px"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+codeFontSize = "0.875rem"
+codeTextColor = "#a5d6a7"
+baseFontSize = 14
+baseFontWeight = 400
+headingFontSizes = ["32px", "24px", "20px", "16px", "14px", "12px"]
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+linkUnderline = false
+chartCategoricalColors = ["#4ade80", "#22d3ee", "#818cf8", "#f59e0b", "#ef4444", "#ec4899", "#a78bfa"]
+
+blueColor = "#22d3ee"
+greenColor = "#4ade80"
+yellowColor = "#f59e0b"
+orangeColor = "#f97316"
+redColor = "#ef4444"
+violetColor = "#a78bfa"
+
+[theme.sidebar]
+backgroundColor = "#0a1410"
+secondaryBackgroundColor = "#132019"
+codeBackgroundColor = "#1a2b1f"
+borderColor = "#2e4a36"

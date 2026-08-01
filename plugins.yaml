@@ -1,0 +1,4 @@
+plugins:
+  - name: "example_plugin"
+    module: "backend.plugins.example"
+    class_name: "ExamplePlugin"

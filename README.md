@@ -1,18 +1,36 @@
-# MountainAI Creator Studio
+# MountainAI Studio
 
-Platform otomatisasi konten TikTok untuk pegiat gunung. Didukung oleh FastAPI, Streamlit, SQLite, dan Ollama lokal.
+MountainAI Studio adalah sistem operasi untuk kreator konten berbasis AI.
 
-## Fitur
-- **Content Planner:** Generate ide konten, caption, dan hashtag berbasis AI (Llama3).
-- **Local Processing:** Semua pemrosesan AI berjalan lokal di komputer Anda.
-- **History Tracking:** Riwayat konten tersimpan di database SQLite.
+## Fitur Utama
+- **Modular Plugin System**: Tambahkan fitur baru tanpa mengubah core.
+- **AI-Powered Analysis**: Analisis video otomatis dengan dukungan berbagai model AI.
+- **Background Processing**: Analisis video berjalan di latar belakang.
+- **Caching System**: Hasil analisis tersimpan untuk performa lebih cepat.
 
 ## Struktur Proyek
-- `backend/`: API Server & Logika AI.
-- `frontend/`: UI Streamlit.
-- `database/`: Penyimpanan data lokal.
+```
+MountainAI/
+├── backend/
+├── frontend/
+├── docs/
+├── tests/
+├── plugins/
+├── docker/
+├── .github/
+└── README.md
+```
 
-## Cara Menjalankan
-1. Pastikan Ollama berjalan dengan model `llama3`.
-2. Jalankan Backend: `uvicorn backend.main:app --reload`
-3. Jalankan Frontend: `streamlit run frontend/app.py`
+## Instalasi
+1. Clone repository: `git clone https://github.com/rranggap/MountainAI.git`
+2. Install dependencies: `pip install -r requirements.txt`
+3. Jalankan aplikasi: `python backend/main.py`
+
+## Menjalankan Test
+`pytest tests/`
+
+## Menjalankan Docker
+`docker-compose -f docker/docker-compose.yml up`
+
+## Roadmap
+Lihat [ROADMAP.md](ROADMAP.md) untuk detail pengembangan.

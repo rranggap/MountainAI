@@ -1,0 +1,38 @@
+vision:
+  frame:
+    step: 1
+    step_color: 5
+  brightness:
+    ideal: 128
+  motion:
+    percentile: 95
+  scene:
+    window: 15
+    weights:
+      hist: 0.33
+      orb: 0.33
+      edge: 0.34
+    threshold:
+      scene: -3.5
+      transition: -2.0
+    z_score_factor: 0.6745
+  quality:
+    blur_ksize: 3
+    noise_median: 128
+    ideal_brightness: 128.0
+    green_ratio: 0.3
+    white_ratio: 0.2
+  threshold:
+    hook: 0.5
+    motion: 0.3
+    quality: 0.5
+    lighting_low: 0.3
+    lighting_medium: 0.6
+    scene: 0.5
+  weight:
+    hook: 1.0
+    quality: 1.0
+    motion: 1.0
+    lighting: 1.0
+    scene: 1.0
+    visual: 1.0

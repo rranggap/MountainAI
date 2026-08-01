@@ -1,32 +1,36 @@
 import streamlit as st
-import requests
 
-st.set_page_config(page_title="MountainAI Creator Studio", page_icon="🏔️", layout="centered")
-st.title("🏔️ MountainAI Creator Studio (Local Stack)")
-st.caption("Didukung oleh FastAPI, Streamlit, SQLite, dan Ollama Lokal")
+st.set_page_config(
+    page_title="MountainAI",
+    page_icon=":material/terrain:",
+    layout="wide",
+)
 
-# Form Input Kreator
-gunung = st.text_input("Nama Gunung / Destinasi:", placeholder="Contoh: Gunung Sindoro")
-gaya = st.selectbox("Gaya Bahasa Konten:", ["Santai Anak Gunung", "Estetik", "Edukasi"])
-fokus = st.text_input("Poin Unik Konten:", placeholder="Contoh: Info mata air di pos 3")
+st.logo(
+    "https://img.icons8.com/fluency/96/mountain.png",
+    size="large",
+)
 
-if st.button("Racik Konten via Local AI 🚀"):
-    if gunung:
-        with st.spinner("Mengirim data ke server FastAPI & diproses Ollama lokal..."):
-            try:
-                # Mengirim request ke backend FastAPI
-                backend_url = "http://127.0.0.1:8000/api/planner"
-                payload = {"gunung": gunung, "fokus": fokus, "gaya": gaya}
-                
-                response = requests.post(backend_url, json=payload)
-                
-                if response.status_code == 200:
-                    data = response.json()
-                    st.success("Hasil Otomatisasi AI Lokal:")
-                    st.markdown(data["result"])
-                else:
-                    st.error(f"Server backend mengembalikan error: {response.status_code}")
-            except Exception as e:
-                st.error(f"Gagal terhubung ke Backend FastAPI. Pastikan server backend sudah dinyalakan! Error: {e}")
-    else:
-        st.warning("Mohon isi nama gunung terlebih dahulu.")
+pg = st.navigation(
+    {
+        "Overview": [
+            st.Page("app_pages/dashboard.py", title="Dashboard", icon=":material/dashboard:"),
+        ],
+        "AI Tools": [
+            st.Page("app_pages/video_analyzer.py", title="Video analyzer", icon=":material/movie_filter:"),
+            st.Page("app_pages/video_editor.py", title="Video editor", icon=":material/video_settings:"),
+            st.Page("app_pages/content_planner.py", title="Content planner", icon=":material/edit_note:"),
+            st.Page("app_pages/transcribe.py", title="Transcribe", icon=":material/subtitles:"),
+            st.Page("app_pages/mountain_guide.py", title="Mountain guide", icon=":material/explore:"),
+        ],
+        "Research": [
+            st.Page("app_pages/trend_hunter.py", title="Trend hunter", icon=":material/trending_up:"),
+        ],
+        "Data": [
+            st.Page("app_pages/history.py", title="History", icon=":material/history:"),
+            st.Page("app_pages/projects.py", title="Projects", icon=":material/folder:"),
+        ],
+    }
+)
+
+pg.run()

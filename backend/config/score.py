@@ -1,0 +1,22 @@
+from typing import Final
+
+BASE_HOOK_SCORE: Final[int] = 50
+SUNRISE_BONUS: Final[int] = 15
+DRONE_BONUS: Final[int] = 10
+CAMPING_BONUS: Final[int] = 10
+SCENE_COUNT_THRESHOLD: Final[int] = 8
+SCENE_COUNT_BONUS: Final[int] = 5
+BRIGHTNESS_THRESHOLD: Final[int] = 120
+BRIGHTNESS_BONUS: Final[int] = 5
+MAX_SCORE: Final[int] = 100
+
+HOOK_WEIGHT: Final[float] = 0.6
+SCENE_COUNT_FYP_THRESHOLD: Final[int] = 10
+SCENE_COUNT_FYP_BONUS: Final[int] = 10
+SUBTITLE_BONUS: Final[int] = 10
+OBJECT_COUNT_THRESHOLD: Final[int] = 3
+OBJECT_COUNT_BONUS: Final[int] = 10
+BRIGHTNESS_MIN: Final[int] = 100
+BRIGHTNESS_MAX: Final[int] = 200
+BRIGHTNESS_FYP_BONUS: Final[int] = 10
+OBJECT_CONFIDENCE_THRESHOLD: Final[float] = 0.6

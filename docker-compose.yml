@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  # 1. Message Broker & Cache
+  redis:
+    image: redis:7-alpine
+    container_name: mountainai_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+
+  # 2. FastAPI Web Server
+  api:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: mountainai_api
+    command: uvicorn backend.api.main:app --host 0.0.0.0 --port 8000 --workers 4
+    # HAPUS EXPOSE PORT KE HOST AGAR LEBIH AMAN
+    # ports:
+    #   - "8000:8000"
+    expose:
+      - "8000"
+    depends_on:
+      - redis
+    volumes:
+      - ./database:/app/database       
+      - ./temp/uploads:/app/temp/uploads 
+    environment:
+      - SECRET_KEY=GANTI_DENGAN_SECRET_KEY_YANG_SANGAT_PANJANG_DAN_RUMIT
+    restart: unless-stopped
+
+  # 3. Celery Worker (Dilengkapi akses GPU)
+  worker:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: mountainai_worker
+    command: celery -A backend.workers.celery_app worker --loglevel=info --concurrency=2
+    depends_on:
+      - redis
+      - api
+    volumes:
+      - ./database:/app/database       # Worker butuh akses DB jika mengupdate status via SQLite
+      - ./temp/uploads:/app/temp/uploads # Worker butuh membaca video & menghapus file sementara
+    environment:
+      - SECRET_KEY=GANTI_DENGAN_SECRET_KEY_YANG_SANGAT_PANJANG_DAN_RUMIT
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  # 4. Celery Beat (Pembersih File Stale)
+  beat:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: mountainai_beat
+    command: celery -A backend.workers.celery_app beat --loglevel=info
+    depends_on:
+      - redis
+    volumes:
+      - ./temp/uploads:/app/temp/uploads # Beat butuh akses untuk hapus file
+    restart: unless-stopped
+
+  # 5. NGINX Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: mountainai_nginx
+    ports:
+      - "80:80"
+      # - "443:443" # Buka port ini nanti saat Anda menambahkan sertifikat SSL
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  redis_data:
